@@ -1,0 +1,26 @@
+
+
+const products=[
+    {id:1,name:'Laptop',price:12,quantity:2},
+    {id:2,name:'Smartphone',price:4,quantity:5},
+    {id:3,name:'Headphones',price:15,quantity:10}
+
+]
+
+
+const calculateTotal=(price,quantity)=>{
+    return price * quantity;
+}
+
+const formatPrice=(price)=>{
+    return `$${price.toFixed(2)}`;
+}
+
+const processProduct=(product,callback)=>{
+    const total=calculateTotal(product.price,2)
+    callback(total)
+}
+
+processProduct(products[0],(total)=>{
+    console.log(`Total price for ${products[0].name}: ${formatPrice(total)}`);
+})
